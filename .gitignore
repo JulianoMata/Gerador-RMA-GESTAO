@@ -1,0 +1,30 @@
+# Ambientes virtuais e cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build / Executáveis (PyInstaller)
+build/
+dist/
+*.spec
+
+# VS Code
+.vscode/
+
+# Dados sensíveis e operacionais (LGPD)
+dados/brutos/
+dados/folha_de_ponto/
+dados/contra_cheque/
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+
+# Relatórios gerados
+relatorios/
+*.pdf
+
+# Exceção caso queira subir uma planilha modelo vazia no futuro
+# !dados/modelo_exemplo.xlsx
