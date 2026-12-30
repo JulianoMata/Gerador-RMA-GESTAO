@@ -8,42 +8,70 @@ Todo o processamento é realizado **localmente (offline)**, garantindo conformid
 
 ```text
 Gerador_RMA_GESTAO/
-├── .venv/                       # Ambiente virtual Python (não versionado)
-├── build/                       # Arquivos temporários de build PyInstaller (não versionado)
-├── dist/                        # Executável compilado Gerador_RMA_Gestao.exe (não versionado)
+├── .venv/                                # Ambiente virtual Python (não versionado)
+├── build/                                # Arquivos temporários de build PyInstaller (não versionado)
+├── dist/                                 # Executável compilado Gerador_RMA_Gestao.exe (não versionado)
 ├── dados/
-│   ├── brutos/                  # Planilhas operacionais anuais e BPC-RMV (não versionadas - LGPD)
+│   ├── brutos/                           # Planilhas operacionais anuais e BPC-RMV (não versionadas - LGPD)
 │   │   ├── CADASTRO_ATUALIZACAO_2026.xlsx
 │   │   └── BPC-RMV.xls
-│   ├── contra_cheque/           # PDFs de contracheques mensais, férias e 13º (não versionados - LGPD)
-│   └── folha_de_ponto/          # PDFs mensais do AtendeNet (não versionados - LGPD)
-├── relatorios/                  # PDFs gerados pelo sistema (não versionados)
+│   ├── contra_cheque/                    # PDFs de contracheques mensais, férias e 13º (não versionados - LGPD)
+│   └── folha_de_ponto/                   # PDFs mensais do AtendeNet (não versionados - LGPD)
+├── imagens/                              # Capturas de tela da interface para documentação
+│   ├── aba01.png                         # Aba 1 — RMA (Cadastro Único) e Painel de Apoio
+│   ├── aba02.png                         # Aba 2 — Folha de Ponto (AtendeNet)
+│   ├── aba03.png                         # Aba 3 — Integrado (RMA × Ponto)
+│   └── aba04.png                         # Aba 4 — Contracheques (AtendeNet)
+├── relatorios/                           # PDFs gerados pelo sistema (não versionados)
 ├── src/
-│   ├── bpc_rmv.py               # Leitura somente-leitura da planilha BPC-RMV.xls por aba/CRAS
-│   ├── contracheque.py          # Leitura de contracheques e auditoria completa de verbas
-│   ├── gerador_pdf.py           # Geração dos PDFs do RMA (independente e integrado)
-│   ├── painel.py                # Painel de Apoio com gráficos matplotlib (PSF e horários de pico)
-│   ├── ponto.py                 # Leitura de PDFs AtendeNet e cálculo de horas/extras
-│   └── processador.py           # Normalização e categorização dos atendimentos + PSF/HORAS
+│   ├── bpc_rmv.py                        # Leitura somente-leitura da planilha BPC-RMV.xls por aba/CRAS
+│   ├── contracheque.py                   # Leitura de contracheques e auditoria completa de verbas
+│   ├── gerador_pdf.py                    # Geração dos PDFs do RMA (independente e integrado)
+│   ├── painel.py                         # Painel de Apoio com gráficos matplotlib (PSF e horários de pico)
+│   ├── ponto.py                          # Leitura de PDFs AtendeNet e cálculo de horas/extras
+│   └── processador.py                    # Normalização, categorização, múltiplos BPCs + PSF/HORAS
 ├── .gitattributes
 ├── .gitignore
-├── app_gui.py                   # Interface gráfica desktop (CustomTkinter, 4 abas)
-├── Gerador_RMA_Gestao.spec      # Especificação PyInstaller (não versionado)
-├── LICENSE                      # Apache License 2.0
-├── main.py                      # Orquestrador em linha de comando (menu interativo)
+├── app_gui.py                            # Interface gráfica desktop (CustomTkinter, 4 abas)
+├── Gerador_RMA_Gestao.spec               # Especificação PyInstaller (não versionado)
+├── Guia Prático — Gerador RMA Gestão.pptx # Apresentação educativa de uso do sistema
+├── LICENSE                               # Apache License 2.0
+├── main.py                               # Orquestrador em linha de comando (menu interativo)
 ├── README.md
 └── requirements.txt
 ```
 
+## Telas do Aplicativo
+
+A interface desktop (**CustomTkinter**) é organizada em 4 abas, com alternância entre modo **Escuro** e **Claro**, guia rápido (**Como Usar**) e janela **Sobre**.
+
+### 1. RMA (Cadastro Único) & Painel de Apoio
+
+![Aba 1 — RMA e Painel de Apoio](imagens/aba01.png)
+
+### 2. Folha de Ponto (AtendeNet)
+
+![Aba 2 — Folha de Ponto](imagens/aba02.png)
+
+### 3. Integrado (RMA × Ponto)
+
+![Aba 3 — Integrado RMA x Ponto](imagens/aba03.png)
+
+### 4. Contracheques (AtendeNet)
+
+![Aba 4 — Contracheques](imagens/aba04.png)
+
 ## Ferramentas de Desenvolvimento
 
-Este projeto foi desenvolvido com o apoio das seguintes ferramentas:
+Este projeto foi desenvolvido com o apoio das seguintes ferramentas (em ordem alfabética):
 
 | Ferramenta | Função no Projeto |
 | :--- | :--- |
-| [![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)](https://code.visualstudio.com/) | Ambiente de desenvolvimento (IDE) utilizado para escrita, depuração e organização do código. |
-| [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B)](https://www.python.org/) | Linguagem principal do sistema, com bibliotecas como [CustomTkinter](https://customtkinter.tomschimansky.com/), [pandas](https://pandas.pydata.org/), [openpyxl](https://openpyxl.readthedocs.io/), [xlrd](https://xlrd.readthedocs.io/), [pypdf](https://pypdf.readthedocs.io/), [ReportLab](https://www.reportlab.com/), [Matplotlib](https://matplotlib.org/) e [PyInstaller](https://pyinstaller.org/). |
 | [![Gemini (Google)](https://img.shields.io/badge/Gemini%20(Google)-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://gemini.google.com/) | Assistente de inteligência artificial utilizado como apoio na arquitetura, revisão de código, depuração e documentação. |
+| [![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/) | Controle de versão e histórico de alterações do código-fonte. |
+| [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/) | Hospedagem do repositório remoto e distribuição do código. |
+| [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B)](https://www.python.org/) | Linguagem principal do sistema, com bibliotecas como [CustomTkinter](https://customtkinter.tomschimansky.com/), [pandas](https://pandas.pydata.org/), [openpyxl](https://openpyxl.readthedocs.io/), [xlrd](https://xlrd.readthedocs.io/), [pypdf](https://pypdf.readthedocs.io/), [ReportLab](https://www.reportlab.com/), [Matplotlib](https://matplotlib.org/) e [PyInstaller](https://pyinstaller.org/). |
+| [![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)](https://code.visualstudio.com/) | Ambiente de desenvolvimento (IDE) utilizado para escrita, depuração e organização do código. |
 
 ## Como Executar
 
@@ -61,7 +89,7 @@ python app_gui.py
 ### Interface Gráfica (`app_gui.py`)
 
 * **Dados do Responsável:** preencha Nome, Cargo, Matrícula (opcional) e Setor/Unidade no topo para personalizar o cabeçalho de todos os PDFs gerados.
-* **Tema adaptativo:** alternância entre modo **Escuro** e **Claro** pelo botão no cabeçalho.
+* **Cabeçalho e Acessibilidade:** alternância entre modo **Escuro** e **Claro**, guia rápido (**Como Usar**) e janela **Sobre** com créditos, formações e informações da licença.
 * **Aba 1 — RMA (Cadastro Único):**
   * **Gerar Relatório RMA:** gera `RMA_CADASTRO_UNICO_2026_<DATA_HORA>.pdf` a partir da planilha `.xlsx`/`.xlsm` (com leitura opcional da planilha `BPC-RMV.xls` selecionando explicitamente a aba/unidade: `SUL`, `NORTE`, `LESTE`, `ZONA RURAL` ou `GERAL`).
   * **Gerar Painel de Apoio (Gráficos):** gera `PAINEL_APOIO_2026_<DATA_HORA>.pdf` com gráficos analíticos em alta resolução (`matplotlib`) de atendimentos por **PSF** (com normalização automática de nomes similares) e **horários de pico** (`HORAS`).
@@ -107,6 +135,7 @@ A planilha anual (`dados/brutos/CADASTRO_ATUALIZACAO_2026.xlsx`) utiliza uma aba
 * **Na Unidade (CRAS):** todos os demais registros (incluindo `UNIPESSOAL CRAS`).
 * **Família unipessoal (`OBS`):** `UNIPESSOAL CRAS` ou `UNIPESSOAL ENTREVISTA DOMICILIAR`.
 * **Tipos de consulta (`OBS` / `INTENCAO`):** `SIBEC`, `IMPRESSAO` / `COMPROVANTE` / `FOLHA RESUMO`, `CADASTRO UNICO`, `GOV.BR` / `APP`.
+* **Múltiplos benefícios BPC na mesma família (`_contar_bpc_linha`):** contabiliza corretamente 2, 3, 4 ou mais BPCs no mesmo atendimento em formatos como `2 BPC`, `3X BPC`, `2 BPC IDOSO`, `BPC IDOSO / BPC DEFICIENTE` ou `2 BPC IDOSO / 1 BPC DEFICIENTE`, mantendo `BPC_UNID` e `BPC_INLOCO` como contagem de famílias/atendimentos.
 * **Tolerância cruzada:** a busca por benefícios e programas (`BPC`, `PBF`, `GOV.BR`, `GAS DO POVO`, `IDJOVEM`, `PROUNI`, `FIES`, `OXIGENIO`, `INSS`, `CONCURSO`, `SEG DEFESO`, etc.) verifica tanto `INTENCAO` quanto `OBS`.
 * **Normalização de PSF (`extrair_painel_apoio`):** unifica variações de digitação conhecidas (ex.: `VILA ESOLASTICA` → `VILA ESCOLASTICA`, `VILA ETINA` → `VILA ETNA`, `VILA SAO FRANCISCO` → `SAO FRANCISCO`, `RURAL` → `ZONA RURAL`) sem alterar a planilha original.
 * **Compatibilidade com novas colunas:** o código lê as colunas pelo **nome**, e não pela posição, garantindo estabilidade mesmo com adições ao final da tabela.
@@ -147,6 +176,7 @@ A planilha anual (`dados/brutos/CADASTRO_ATUALIZACAO_2026.xlsx`) utiliza uma aba
 * [x] **Módulo Servidor (Offline):** leitura de espelhos de ponto do AtendeNet.
 * [x] **Consolidação de Holerites (`src/contracheque.py`):** leitura local de contracheques mensais, férias e 13º com auditoria completa de verbas.
 * [x] **Painéis de Apoio (`src/painel.py`):** gráficos e tabelas de demanda por `PSF` (com normalização de nomes) e análise de horários de pico (`HORAS`).
+* [x] **Múltiplos BPCs por Família (`src/processador.py`):** contagem precisa de 2 ou mais benefícios BPC no mesmo registro.
 
 ## Autor
 
@@ -158,7 +188,7 @@ Prefeitura Municipal de Campo Belo / MG
 
 * Bacharelado em Ciência de Dados e Inteligência Artificial — **UniDomBosco** (2023–2026)
 * Tecnólogo em Gestão de Tecnologia da Informação — **UniCesumar** (2020–ago/2022)
-* Formação em Análise de Dados — **Resília Educação** (2019–2020)
+* Formação em Análise de Dados — **Resília Educação** (nov/2021–abr/2022)
 * Técnico em Informática / Sistemas de Informação — **NET** (2003–2004)
 
 **Contato:**
