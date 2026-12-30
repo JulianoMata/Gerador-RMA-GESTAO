@@ -7,6 +7,8 @@ Descrição:
     atendimentos do Cadastro Único. Separa atendimentos na Unidade (CRAS) e
     In Loco (domiciliar), além de cruzar as colunas INTENCAO e OBS para
     contabilizar programas e benefícios (BPC, PBF, ProUni, FIES, etc.).
+    Trata múltiplos benefícios BPC na mesma família (ex.: '2 BPC', '3 BPC',
+    'BPC IDOSO / BPC DEFICIENTE', '2 BPC IDOSO / 1 BPC DEFICIENTE').
     Também agrupa demandas por Unidade de Saúde (PSF) e faixa horária (HORAS)
     para o Painel de Apoio com gráficos.
 
@@ -90,6 +92,64 @@ def _normalizar_psf(valor) -> str:
     return MAPA_PSF_ALIASES.get(psf, psf)
 
 
+def _contar_bpc_linha(texto: str) -> dict:
+    """
+    Identifica a quantidade de benefícios BPC em um mesmo atendimento.
+    Suporta 2, 3, 4 ou mais BPCs na mesma casa, em formatos como:
+      - 'BPC' -> total 1 (nao_def 1)
+      - '2 BPC' / '3X BPC' -> total 2 / 3
+      - '2 BPC IDOSO' -> total 2 (idoso 2)
+      - 'BPC IDOSO / BPC DEFICIENTE' -> total 2 (idoso 1, def 1)
+      - '2 BPC IDOSO / 1 BPC DEFICIENTE' -> total 3 (idoso 2, def 1)
+      - 'BPC IDOSO / BPC DEF / BPC DEF' -> total 3 (idoso 1, def 2)
+    """
+    if not texto or not re.search(r"\bBPC\b", texto):
+        return {"total": 0, "idoso": 0, "def": 0, "nao_def": 0}
+
+    # Divide por separadores comuns (/, +, ,, ;, ou " E ") para analisar cada menção
+    partes = [p.strip() for p in re.split(r"[/+,;]|(?:\bE\b)", texto) if "BPC" in p]
+
+    idoso = 0
+    deficiente = 0
+    nao_def = 0
+
+    if len(partes) > 1:
+        for parte in partes:
+            m = re.search(r"\b(\d+)\s*(?:X\s*)?BPC\b", parte)
+            qtd = int(m.group(1)) if m else 1
+            if "IDOSO" in parte:
+                idoso += qtd
+            elif "DEF" in parte:
+                deficiente += qtd
+            else:
+                nao_def += qtd
+        total = idoso + deficiente + nao_def
+        return {"total": total, "idoso": idoso, "def": deficiente, "nao_def": nao_def}
+
+    # Caso único ou sem separadores
+    m = re.search(r"\b(\d+)\s*(?:X\s*)?BPC\b", texto)
+    qtd_explicita = int(m.group(1)) if m else 0
+    tem_idoso = bool(re.search(r"BPC.*IDOSO|IDOSO.*BPC", texto))
+    tem_def = bool(re.search(r"BPC.*DEF|DEF.*BPC", texto))
+
+    if tem_idoso and not tem_def:
+        idoso = qtd_explicita if qtd_explicita > 1 else 1
+        total = idoso
+    elif tem_def and not tem_idoso:
+        deficiente = qtd_explicita if qtd_explicita > 1 else 1
+        total = deficiente
+    elif tem_idoso and tem_def:
+        idoso = 1
+        deficiente = 1
+        total = max(qtd_explicita, 2)
+        nao_def = max(0, total - 2)
+    else:
+        nao_def = qtd_explicita if qtd_explicita > 1 else 1
+        total = nao_def
+
+    return {"total": total, "idoso": idoso, "def": deficiente, "nao_def": nao_def}
+
+
 def processar_aba_mes(df: pd.DataFrame) -> dict:
     """
     Lê os registros de uma única aba mensal e calcula todas as métricas do RMA.
@@ -130,11 +190,21 @@ def processar_aba_mes(df: pd.DataFrame) -> dict:
     is_exc = df["SERV_N"].str.contains(r"EXCLUSAO", regex=True)
     is_cad_valido = is_inc | is_atu
 
-    # Perfis prioritários (busca combinada em INTENCAO + OBS)
+    # Presença de BPC (por atendimento/família para BPC_UNID e BPC_INLOCO)
     is_bpc = texto_busca.str.contains(r"\bBPC\b", regex=True)
-    is_bpc_idoso = texto_busca.str.contains(r"BPC.*IDOSO|IDOSO.*BPC", regex=True)
-    is_bpc_def = texto_busca.str.contains(r"BPC.*DEF|DEF.*BPC", regex=True)
-    is_bpc_nao_def = is_bpc & ~is_bpc_idoso & ~is_bpc_def
+
+    # Contagem detalhada de BPC (considerando múltiplos benefícios na mesma casa)
+    bpc_idoso_tot = 0
+    bpc_def_tot = 0
+    bpc_nao_def_tot = 0
+    bpc_total_benef = 0
+
+    for t in texto_busca:
+        c = _contar_bpc_linha(t)
+        bpc_idoso_tot += c["idoso"]
+        bpc_def_tot += c["def"]
+        bpc_nao_def_tot += c["nao_def"]
+        bpc_total_benef += c["total"]
 
     is_pbf = texto_busca.str.contains(r"\bPBF\b|BOLSA FAMILIA", regex=True)
 
@@ -175,11 +245,11 @@ def processar_aba_mes(df: pd.DataFrame) -> dict:
         "CONS_IMPRESSAO": int(cons_impressao.sum()),
         "CONS_GOV_APP": int(cons_gov.sum()),
         "CONS_OUTROS": int(cons_outros.sum()),
-        # BPC Detalhado
-        "BPC_IDOSO": int(is_bpc_idoso.sum()),
-        "BPC_DEF": int(is_bpc_def.sum()),
-        "BPC_NAO_DEF": int(is_bpc_nao_def.sum()),
-        "BPC_TOTAL": int(is_bpc.sum()),
+        # BPC Detalhado (considera múltiplos benefícios por família)
+        "BPC_IDOSO": bpc_idoso_tot,
+        "BPC_DEF": bpc_def_tot,
+        "BPC_NAO_DEF": bpc_nao_def_tot,
+        "BPC_TOTAL": bpc_total_benef,
         # Programas / Demandas Intersetoriais
         "CART_IDOSO": int(texto_busca.str.contains(r"CART.*IDOSO|CARTEIRA.*IDOSO", regex=True).sum()),
         "TAR_SOCIAL": int(texto_busca.str.contains(r"TAR.*SOCIAL|TARIFA.*SOCIAL|TSEE", regex=True).sum()),
