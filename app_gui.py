@@ -369,8 +369,8 @@ class AppGeradorRMA(ctk.CTk):
                 "Formações:",
                 "• Bacharelado em Ciência de Dados e IA — UniDomBosco (2023–2026)\n"
                 "• Tecnólogo em Gestão de TI — UniCesumar (2020–ago/2022)\n"
-                "• Técnico em Informática / Sistemas — NET (2003–2004)\n"
-                "• Formação em Análise de Dados — Resília Educação (2019–2020)",
+                "• Formação em Análise de Dados — Resília Educação (nov/2021–abr/2022)"
+                "• Técnico em Informática / Sistemas — NET (2003–2004)\n",
             ),
             ("Licença:", "Apache License 2.0 (© 2026 Juliano França da Mata)"),
             ("Privacidade:", "Processamento 100% local e offline (LGPD)"),
