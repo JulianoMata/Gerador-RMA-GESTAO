@@ -135,13 +135,13 @@ class AppGeradorRMA(ctk.CTk):
 
         ctk.CTkButton(
             acoes_frame,
-            text="Autor",
+            text="Sobre",
             width=64,
             height=28,
             font=ctk.CTkFont(size=11, weight="bold"),
             fg_color="#475569",
             hover_color="#64748B",
-            command=self._abrir_janela_autor,
+            command=self._abrir_janela_sobre,
         ).pack(side="left")
 
         # --- Bloco: Dados do Responsável / Unidade (em branco com placeholders) ---
@@ -337,10 +337,10 @@ class AppGeradorRMA(ctk.CTk):
 
         ctk.CTkButton(janela, text="Fechar", width=110, command=janela.destroy).pack(pady=(0, 14))
 
-    def _abrir_janela_autor(self):
+    def _abrir_janela_sobre(self):
         """Abre uma janela modal com informações institucionais, autoria e formações."""
         janela = ctk.CTkToplevel(self)
-        janela.title("Autor & Informações — Gerador RMA Gestão")
+        janela.title("Sobre — Gerador RMA Gestão")
         janela.geometry("560x440")
         janela.resizable(False, False)
         janela.transient(self)
@@ -351,7 +351,7 @@ class AppGeradorRMA(ctk.CTk):
         topo.pack_propagate(False)
         ctk.CTkLabel(
             topo,
-            text="Autor & Informações do Sistema",
+            text="Sobre o Sistema",
             font=ctk.CTkFont(size=15, weight="bold"),
             text_color="white",
         ).pack(anchor="w", padx=18, pady=16)
