@@ -71,7 +71,9 @@ Este projeto foi desenvolvido com o apoio das seguintes ferramentas (em ordem al
 
 ![Aba 4 - Contracheques](imagens/aba04.png)
 
-## 🚀 Como Executar
+## 🚀 Como Executar (Uso Autorizado)
+
+> **🔒 Aviso de Licença:** este software é proprietário (**Todos os Direitos Reservados**). Os comandos abaixo destinam-se exclusivamente ao autor e a usos institucionais previamente autorizados. É proibida a execução, cópia, redistribuição ou compilação por terceiros sem autorização por escrito.
 
 ```powershell
 # 1. Ativar o ambiente virtual
@@ -95,7 +97,7 @@ python app_gui.py
 * **Aba 3 — Integrado (RMA × Ponto):** gera os dois relatórios independentes mais o `RMA_INTEGRADO_2026_<DATA_HORA>.pdf` com **média de atendimentos por dia trabalhado**.
 * **Aba 4 — Contracheques (AtendeNet):** gera `RESUMO_CONTRACHEQUE_2026_<DATA_HORA>.pdf` consolidando **Folha Mensal**, **Abono Estudantil**, **Horas Extras**, **Férias / 1/3**, **Outros Proventos** (Bônus, Diferenças), **13º Salário** e uma seção completa de **auditoria verba a verba** sem omissões.
 
-### 📦 Compilação para Executável (`.exe`)
+### 📦 Compilação para Executável (`.exe`) — Somente Uso Autorizado
 
 Com o `.venv` ativado:
 
@@ -197,4 +199,6 @@ Prefeitura Municipal de Campo Belo / MG
 
 ## 📄 Licença
 
-Este projeto é distribuído sob a licença **Apache License 2.0**. Consulte o arquivo [LICENSE](LICENSE) para obter mais detalhes.
+**Copyright © 2026 Juliano França da Mata. Todos os direitos reservados.**
+
+Este projeto é um **software proprietário** e seu código-fonte é de propriedade exclusiva do autor. A visualização deste repositório no GitHub é permitida exclusivamente para fins de portfólio e avaliação técnica. É proibida a cópia, modificação, distribuição ou uso comercial sem autorização prévia e por escrito. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.

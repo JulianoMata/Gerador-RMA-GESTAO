@@ -25,7 +25,7 @@ Saídas:
 
 Autor: Juliano França da Mata
 Unidade: CRAS Sul — Campo Belo/MG
-Licença: Apache License 2.0 (Copyright 2026 Juliano França da Mata)
+Licença: Todos os direitos reservados (Copyright © 2026 Juliano França da Mata)
 Privacidade: Processamento 100% local (offline), sem envio de dados à nuvem.
 """
 
@@ -372,7 +372,7 @@ class AppGeradorRMA(ctk.CTk):
                 "• Formação em Análise de Dados — Resília Educação (nov/2021–abr/2022)"
                 "• Técnico em Informática / Sistemas — NET (2003–2004)\n",
             ),
-            ("Licença:", "Apache License 2.0 (© 2026 Juliano França da Mata)"),
+            ("Licença:", "Todos os direitos reservados (Copyright © 2026 Juliano França da Mata)"),
             ("Privacidade:", "Processamento 100% local e offline (LGPD)"),
         ]
 

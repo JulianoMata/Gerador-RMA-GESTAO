@@ -18,7 +18,7 @@ Saídas:
 
 Autor: Juliano França da Mata
 Unidade: CRAS Sul — Campo Belo/MG
-Licença: Apache License 2.0 (Copyright 2026 Juliano França da Mata)
+Licença: Todos os direitos reservados (Copyright © 2026 Juliano França da Mata)
 """
 
 import unicodedata
